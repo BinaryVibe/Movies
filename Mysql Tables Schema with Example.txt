@@ -1,0 +1,94 @@
+CREATE TABLE admin_details (
+    admin_id INT NOT NULL AUTO_INCREMENT,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (admin_id)
+);
+INSERT INTO admin_details (username, password) 
+VALUES ('talha@gmail.com', 'pakistan'),
+       ('ashir@gmail.com', 'pakistan'),
+       ('faraz@gmail.com', 'pakistan');
+-------------------------------------------------------
+
+
+CREATE TABLE customers (
+    CustomerID INT NOT NULL AUTO_INCREMENT,
+    FirstName VARCHAR(100),
+    LastName VARCHAR(100),
+    Email VARCHAR(255) UNIQUE,
+    Phone VARCHAR(15),
+    PRIMARY KEY (CustomerID)
+);
+INSERT INTO customers (FirstName, LastName, Email, Phone) 
+VALUES ('Ayan', 'Bhati', 'Ayan.bhatti@yahoo.com', '123-456-7890'),
+       ('Talal', 'malik', 'talal@gmail.com', '987-654-3210'),
+       ('Chauhdary', 'Haris', 'Coder@gmail.com.com', '555-666-7777');
+--------------------------------------------------------------
+
+CREATE TABLE movies (
+    MovieID INT NOT NULL AUTO_INCREMENT,
+    Title VARCHAR(255) NOT NULL,
+    Genre VARCHAR(100),
+    Duration INT,
+    ReleaseDate DATE,
+    Rating DECIMAL(2,1),
+    Description TEXT,
+    PRIMARY KEY (MovieID)
+);
+
+INSERT INTO movies (Title, Genre, Duration, ReleaseDate, Rating, Description)
+VALUES ('Finding peace', 'Drama', 148, '2024-07-16', 8.8, 'Story of a student who is trying to manage his social and work life.'),
+       ('The light Knight', 'Action', 152, '2008-07-18', 9.0, 'A vigilante who is trying to safe his city from chaos (not inspired from batman).'),
+       ('Interstellar', 'Sci-Fi', 169, '2014-11-07', 8.6, 'A journey to save humanity through space exploration.'),
+       ('Yo!', 'Action', 105, '2025-09-21', 9.7, 'A fight between 2 homeless jobless person.');
+-----------------------------------------------------------------
+
+CREATE TABLE showtimes (
+    ShowtimeID INT NOT NULL AUTO_INCREMENT,
+    MovieID INT NOT NULL,
+    TheaterID INT NOT NULL,
+    Showtime DATETIME NOT NULL,
+    PRIMARY KEY (ShowtimeID),
+    FOREIGN KEY (MovieID) REFERENCES movies(MovieID) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (TheaterID) REFERENCES theaters(TheaterID) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+INSERT INTO showtimes (MovieID, TheaterID, Showtime)
+VALUES (1, 1, '2024-07-20 19:00:00'),
+       (2, 2, '2024-07-21 18:30:00'),
+       (3, 3, '2024-07-22 20:00:00');
+
+--------------------------------------------------------------------
+
+CREATE TABLE theaters (
+    TheaterID INT NOT NULL AUTO_INCREMENT,
+    TheaterNumber INT NOT NULL UNIQUE,
+    TotalSeats INT NOT NULL CHECK (TotalSeats > 0),
+    PRIMARY KEY (TheaterID)
+);
+
+INSERT INTO theaters (TheaterNumber, TotalSeats)
+VALUES (1, 200),
+       (2, 150),
+       (3, 100);
+
+----------------------------------------------------------------------
+CREATE TABLE tickets (
+    TicketID INT NOT NULL AUTO_INCREMENT,
+    ShowtimeID INT,
+    CustomerID INT,
+    SeatNumber VARCHAR(10),
+    Price DECIMAL(10,2),
+    PurchaseDate DATETIME,
+    PRIMARY KEY (TicketID),
+    FOREIGN KEY (ShowtimeID) REFERENCES showtimes(ShowtimeID) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (CustomerID) REFERENCES customers(CustomerID) ON DELETE CASCADE ON UPDATE CASCADE
+);
+INSERT INTO tickets (ShowtimeID, CustomerID, SeatNumber, Price, PurchaseDate)
+VALUES 
+    (1, 1, 'A10', 12.50, '2024-07-15 14:30:00'),
+    (2, 2, 'B5', 15.00, '2024-07-16 10:00:00'),
+    (3, 3, 'C3', 10.00, '2024-07-17 12:45:00');
+
+
